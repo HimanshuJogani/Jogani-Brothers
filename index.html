@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jogani Brothers - quality wheat products including Dipak, Karnawati and Century. Based in Amreli, Gujarat.">
+  <meta name="theme-color" content="#a63e0a">
+  <title>Jogani Brothers | Quality Wheat Products</title>
+  <style>
+    :root {
+      --orange: #f47b20;
+      --deep: #9d3606;
+      --cream: #fff8ee;
+      --gold: #e9b35b;
+      --dark: #2b211b;
+      --muted: #6e6259;
+      --white: #fff;
+      --green: #0a9f55;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 1px solid #eee;
+      backdrop-filter: blur(8px)
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--deep);
+      font-weight: 900
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 8px
+    }
+
+    .brand span {
+      font-size: 20px
+    }
+
+    nav {
+      display: flex;
+      gap: 27px;
+      font-size: 14px;
+      font-weight: 800
+    }
+
+    nav a:hover {
+      color: var(--orange)
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 28px
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg,
+          rgba(20, 20, 20, 0.70) 0%,
+          rgba(20, 20, 20, 0.40) 40%,
+          rgba(20, 20, 20, 0.05) 75%),
+        url("assets/bg_wheat.jpg") center/cover;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+
+    .hero-content {
+      max-width: 730px;
+      padding: 80px 0
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.04;
+      margin-bottom: 20px
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 660px;
+      color: #fff7ed
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 900;
+      border: 1px solid transparent;
+      transition: .2s;
+      cursor: pointer
+    }
+
+    .btn-primary {
+      background: #f7bd55;
+      color: #3a220d
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--deep)
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn-green {
+      background: #0fbb4e;
+      color: #fff
+    }
+
+    .btn-green:hover {
+      transform: translateY(-2px)
+    }
+
+    section {
+      padding: 82px 0
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px
+    }
+
+    .section-head span {
+      color: var(--deep);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 12px
+    }
+
+    h2 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin: 10px 0 12px
+    }
+
+    .section-head p,
+    .muted {
+      color: var(--muted)
+    }
+
+    .stats {
+      background: var(--cream);
+      padding: 28px 0
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: var(--deep)
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .products {
+      background: #fff
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px
+    }
+
+    .card {
+      border: 1px solid #eee;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(60, 35, 15, .08);
+      transition: .2s
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(60, 35, 15, .12)
+    }
+
+    .product-img {
+      height: 360px;
+      background: #f7f2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .card-body {
+      padding: 22px
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 7px;
+      color: var(--deep)
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff0dc;
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px
+    }
+
+    .product-actions {
+      margin-top: 18px
+    }
+
+    .about {
+      background: var(--cream)
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center
+    }
+
+    .about-photo {
+      min-height: 450px;
+      border-radius: 20px;
+      background: #fff url("assets/logo.jpg") center/70% no-repeat;
+      box-shadow: 0 10px 35px rgba(80, 40, 10, .08)
+    }
+
+    .checks {
+      display: grid;
+      gap: 14px;
+      margin-top: 25px
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start
+    }
+
+    .check b {
+      color: var(--deep)
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f4d5aa;
+      color: var(--deep);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex: 0 0 28px
+    }
+
+    .contact {
+      background: #fff
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 35px
+    }
+
+    .contact-box {
+      background: var(--cream);
+      padding: 30px;
+      border-radius: 18px
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      margin: 22px 0
+    }
+
+    .contact-item strong {
+      display: block
+    }
+
+    .contact-item span {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    form {
+      display: grid;
+      gap: 14px
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      font: inherit;
+      outline: none
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--orange)
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical
+    }
+
+    footer {
+      background: #2b211b;
+      color: #eee;
+      padding: 32px 0
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px
+    }
+
+    .small {
+      color: #cbbeb0
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+
+      width: 58px;
+      height: 58px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #25D366;
+      color: #ffffff;
+
+      border-radius: 50%;
+
+      z-index: 9999;
+
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+      text-decoration: none;
+
+      transition: all 0.25s ease;
+    }
+
+    @media(max-width:800px) {
+      nav {
+        display: none
+      }
+
+      .menu {
+        display: block
+      }
+
+      nav.open {
+        display: flex;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 20px;
+        flex-direction: column;
+        border-bottom: 1px solid #eee
+      }
+
+      .grid,
+      .stat-grid {
+        grid-template-columns: 1fr
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .about-photo {
+        min-height: 300px;
+        order: 2
+      }
+
+      section {
+        padding: 62px 0
+      }
+
+      h2 {
+        font-size: 32px
+      }
+
+      .hero {
+        min-height: 590px
+      }
+
+      .product-img {
+        height: 420px
+      }
+
+      .whatsapp {
+        width: 54px;
+        height: 54px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9999;
+      }
+
+      .whatsapp svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><img src="assets/logo.jpg" alt="Jogani Brothers logo"><span>Jogani
+          Brothers</span></a>
+      <button class="menu" aria-label="Open menu"
+        onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#home">Home</a><a href="#products">Products</a><a href="#about">About Us</a>
+        <a href="#why-us">Why Us</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Premium Wheat Products • Gujarat</span>
+        <h1>Quality Wheat. Trusted Supply.</h1>
+        <p>Jogani Brothers supplies quality wheat products for distributors, retailers and business buyers. Explore our
+          Dipak, Karnawati and Century brands and contact us for bulk requirements.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#products">View Products</a>
+          <a class="btn btn-light" href="#contact">Send Enquiry</a>
+          <a class="btn btn-green" href="https://wa.me/919428712703" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container stat-grid">
+        <div class="stat"><strong>30 kg</strong><span>Bulk packing available</span></div>
+        <div class="stat"><strong>3 Brands</strong><span>Dipak • Karnawati • Century</span></div>
+        <div class="stat"><strong>Gujarat</strong><span>Based in Amreli</span></div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head"><span>Our Products</span>
+          <h2>Our Wheat Brands</h2>
+          <p>Explore our current wheat-product range. Contact us for availability, quantity and business-order details.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="product-img"><img src="assets/dipak.png" alt="Dipak wheat 30 kg pack"></div>
+            <div class="card-body"><span class="tag">DIPAK</span>
+              <h3>Dipak Wheat</h3>
+              <p class="muted">Quality wheat packed for wholesale and business requirements.</p>
+              <div class="product-actions"><a class="btn btn-green"
+                  href="https://wa.me/919428712703?text=Hello%20Jogani%20Brothers%2C%20I%20am%20interested%20in%20Dipak%20Wheat."
+                  target="_blank">Enquire on WhatsApp</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="product-img"><img src="assets/karnawati.png" alt="Karnawati Sortex wheat 30 kg pack"></div>
+            <div class="card-body"><span class="tag">KARNAWATI</span>
+              <h3>Karnawati Wheat</h3>
+              <p class="muted">Premium quality Sortex wheat for regular business supply.</p>
+              <div class="product-actions"><a class="btn btn-green"
+                  href="https://wa.me/919428712703?text=Hello%20Jogani%20Brothers%2C%20I%20am%20interested%20in%20Karnawati%20Wheat."
+                  target="_blank">Enquire on WhatsApp</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="product-img"><img src="assets/century.png" alt="Century Gold Sharbati wheat 30 kg pack"></div>
+            <div class="card-body"><span class="tag">CENTURY GOLD</span>
+              <h3>Century Sharbati Wheat</h3>
+              <p class="muted">Super Fine Sortex Quality Sharbati Wheat in a 30 kg pack.</p>
+              <div class="product-actions"><a class="btn btn-green"
+                  href="https://wa.me/919428712703?text=Hello%20Jogani%20Brothers%2C%20I%20am%20interested%20in%20Century%20Sharbati%20Wheat."
+                  target="_blank">Enquire on WhatsApp</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo" aria-label="Jogani Brothers logo"></div>
+        <div>
+          <span class="eyebrow" style="background:#f2d4ad;color:#8f3205;border:0">About Jogani Brothers</span>
+          <h2>Quality wheat products with dependable business service.</h2>
+          <p class="muted">Jogani Brothers is a wheat-products business based in Amreli, Gujarat. We focus on supplying
+            quality wheat products to business customers, distributors and retailers with practical bulk packing and
+            responsive service.</p>
+          <div class="checks">
+            <div class="check"><span class="icon">✓</span>
+              <div><b>Quality focused</b><br><span class="muted">We focus on consistent product quality and suitable
+                  business packing.</span></div>
+            </div>
+            <div class="check"><span class="icon">✓</span>
+              <div><b>Bulk orders</b><br><span class="muted">Our 30 kg packs are suitable for wholesale and business
+                  requirements.</span></div>
+            </div>
+            <div class="check"><span class="icon">✓</span>
+              <div><b>Direct enquiry</b><br><span class="muted">Contact us directly for quantities, availability and
+                  order discussions.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head"><span>Why Choose Us</span>
+          <h2>A practical partner for wheat supply</h2>
+          <p>We keep the process simple: quality products, clear communication and direct business enquiries.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-body">
+              <h3>🌾 Quality</h3>
+              <p class="muted">Wheat products selected and packed for business requirements.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3>📦 30 kg Packing</h3>
+              <p class="muted">Bulk-oriented packing suitable for distributors and wholesale buyers.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3>🤝 Direct Support</h3>
+              <p class="muted">Talk directly with Jogani Brothers about your product and quantity requirements.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><span>Get In Touch</span>
+          <h2>Request a Business Enquiry</h2>
+          <p>Send your requirement directly to Jogani Brothers on WhatsApp.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Contact Details</h3>
+            <div class="contact-item"><span class="icon">📍</span>
+              <div><strong>Location</strong><span>Amreli, Gujarat, India</span></div>
+            </div>
+            <div class="contact-item"><span class="icon">📞</span>
+              <div><strong>Phone / WhatsApp</strong><span>+91 94287 12703</span></div>
+            </div>
+            <div class="contact-item"><span class="icon">✉️</span>
+              <div><strong>Email</strong><span>himanshujogani72020@gmail.com</span></div>
+            </div>
+            <a class="btn btn-green" href="https://wa.me/919428712703" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <form onsubmit="sendWhatsApp(event)">
+            <input id="name" required placeholder="Your name">
+            <input id="business" placeholder="Business / Company name">
+            <input id="phone" required placeholder="Phone number">
+            <select id="product">
+              <option value="">Select product</option>
+              <option>Dipak</option>
+              <option>Karnawati</option>
+              <option>Century</option>
+            </select>
+            <textarea id="message" placeholder="Tell us quantity, location and requirement"></textarea>
+            <button class="btn btn-primary" type="submit">Send Enquiry on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div><strong>🌾 Jogani Brothers</strong><br><span class="small">Quality wheat products for business.</span></div>
+      <div class="small">© <span id="year"></span> Jogani Brothers. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/919428712703" target="_blank" rel="noopener"
+    aria-label="Chat with Jogani Brothers on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor"
+        d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .17 5.32.17 11.88c0 2.09.55 4.13 1.59 5.93L.07 24l6.33-1.66a11.87 11.87 0 0 0 5.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.89 0-3.17-1.23-6.15-3.42-8.41ZM12.06 21.8h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.89 9.89 0 0 1-1.52-5.28C2.15 6.41 6.59 1.98 12.05 1.98c2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const business = document.getElementById("business").value;
+      const phone = document.getElementById("phone").value;
+      const product = document.getElementById("product").value;
+      const message = document.getElementById("message").value;
+      const text = `Hello, I would like to enquire about Jogani Brothers wheat products.%0A%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0APhone: ${encodeURIComponent(phone)}%0AProduct: ${encodeURIComponent(product)}%0ARequirement: ${encodeURIComponent(message)}`;
+      window.open(`https://wa.me/919428712703?text=${text}`, "_blank");
+    }
+  </script>
+</body>
+
+</html>
